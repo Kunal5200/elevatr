@@ -53,22 +53,54 @@ const ProductFooter = () => {
       const centerX = width / 2;
       const centerY = height / 2;
 
-      time += 0.015;
+      time += 0.012;
+
+      // Normalized shape SDFs returning ~1 inside the shape, fading to 0 outside
+      const shapeIntensity = (nx: number, ny: number, shapeIdx: number): number => {
+        if (shapeIdx === 0) {
+          // Heart
+          const hx = nx * 1.15;
+          const hy = -ny * 1.15 + 0.15;
+          const val = Math.pow(hx * hx + hy * hy - 0.55, 3) - hx * hx * Math.pow(hy, 3) * 1.6;
+          return Math.max(0, Math.min(1, 1 - val * 2.4));
+        }
+        if (shapeIdx === 1) {
+          // Box
+          const d = Math.max(Math.abs(nx), Math.abs(ny)) - 0.58;
+          return Math.max(0, Math.min(1, 1 - d * 2.8));
+        }
+        if (shapeIdx === 2) {
+          // 4-point Spark / Star
+          const d = Math.pow(Math.abs(nx), 0.65) + Math.pow(Math.abs(ny), 0.65) - 0.85;
+          return Math.max(0, Math.min(1, 1 - d * 2.5));
+        }
+        // Circle
+        const d = Math.sqrt(nx * nx + ny * ny) - 0.65;
+        return Math.max(0, Math.min(1, 1 - d * 2.4));
+      };
+
+      const totalShapes = 4;
+      const cycle = (time * 0.45) % totalShapes;
+      const currentIdx = Math.floor(cycle);
+      const nextIdx = (currentIdx + 1) % totalShapes;
+      const rawT = cycle - currentIdx;
+      const t = rawT * rawT * (3 - 2 * rawT); // smoothstep
+
+      const scale = Math.min(width * 0.22, height * 0.44);
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const x = c * spacing + spacing / 2;
           const y = r * spacing + spacing / 2;
 
-          const dxCenter = (x - centerX) / (width * 0.32);
-          const dyCenter = (y - centerY) / (height * 0.52);
-          const distCenter = Math.sqrt(dxCenter * dxCenter + dyCenter * dyCenter);
+          const nx = (x - centerX) / scale;
+          const ny = (y - centerY) / scale;
 
-          const wave =
-            Math.sin(c * 0.45 + time) * Math.cos(r * 0.5 - time * 0.8) * 0.18 +
-            Math.sin((c + r) * 0.3) * 0.12;
+          const s1 = shapeIntensity(nx, ny, currentIdx);
+          const s2 = shapeIntensity(nx, ny, nextIdx);
+          const morphed = s1 * (1 - t) + s2 * t;
 
-          let intensity = Math.max(0.06, 0.88 - distCenter * 0.68 + wave);
+          let intensity = 0.06 + morphed * 0.88;
 
           if (mouseRef.current.active) {
             const dxMouse = x - mouseRef.current.x;
@@ -80,8 +112,8 @@ const ProductFooter = () => {
             }
           }
 
-          const radius = 2.6 + Math.min(1, intensity) * 2.4;
-          const shade = Math.round(230 - Math.min(1, intensity) * 200);
+          const radius = 2.6 + Math.min(1, intensity) * 2.5;
+          const shade = Math.round(230 - Math.min(1, intensity) * 202);
           ctx.fillStyle = `rgb(${shade}, ${shade}, ${shade + 4})`;
 
           ctx.beginPath();

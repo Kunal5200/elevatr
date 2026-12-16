@@ -7,6 +7,7 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import { ProductColor } from "@/utils/enum";
+import Reveal from "./Reveal";
 
 interface PainPointCard {
   id: string;
@@ -63,8 +64,9 @@ const ProductPainPointsSection = () => {
     >
       <Container maxWidth="lg">
         <Grid container spacing={3}>
-          {PAIN_POINTS.map((card) => (
+          {PAIN_POINTS.map((card, idx) => (
             <Grid key={card.id} size={{ xs: 12, md: 6 }}>
+              <Reveal delay={idx * 90}>
               <Box
                 sx={{
                   height: "100%",
@@ -77,6 +79,11 @@ const ProductPainPointsSection = () => {
                   flexDirection: "column",
                   justifyContent: "space-between",
                   gap: 2.5,
+                  transition: "transform 0.25s ease, box-shadow 0.25s ease",
+                  "&:hover": {
+                    transform: "translateY(-4px)",
+                    boxShadow: "0 16px 40px rgba(124, 93, 250, 0.08)",
+                  },
                 }}
               >
                 {card.descriptionTop && card.description && (
@@ -170,6 +177,7 @@ const ProductPainPointsSection = () => {
                   </Box>
                 )}
               </Box>
+              </Reveal>
             </Grid>
           ))}
         </Grid>

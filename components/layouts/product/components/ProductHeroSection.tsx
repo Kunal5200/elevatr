@@ -10,6 +10,7 @@ import AvatarGroup from "@mui/material/AvatarGroup";
 import BoltIcon from "@mui/icons-material/Bolt";
 import PublicIcon from "@mui/icons-material/Public";
 import { ProductColor } from "@/utils/enum";
+import Reveal from "./Reveal";
 
 const ProductHeroSection = () => {
   return (
@@ -25,6 +26,7 @@ const ProductHeroSection = () => {
     >
       <Container maxWidth="lg" sx={{ position: "relative", zIndex: 2 }}>
         <Box >
+          <Reveal delay={0}>
           <Typography
             component="h1"
             sx={{
@@ -100,7 +102,9 @@ const ProductHeroSection = () => {
               <PublicIcon sx={{ fontSize: { xs: 18, md: 28 } }} />
             </Box>
           </Typography>
+          </Reveal>
 
+          <Reveal delay={120}>
           <Typography
             sx={{
               fontFamily: "Poppins, sans-serif",
@@ -120,8 +124,10 @@ const ProductHeroSection = () => {
               All you do is review and hit approve.
             </Box>
           </Typography>
+          </Reveal>
 
           {/* Social Proof */}
+          <Reveal delay={240}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
             <AvatarGroup
               max={5}
@@ -171,6 +177,7 @@ const ProductHeroSection = () => {
               </Typography>
             </Box>
           </Box>
+          </Reveal>
         </Box>
       </Container>
 
@@ -184,6 +191,11 @@ const ProductHeroSection = () => {
           height: { xs: 260, sm: 380, md: 480 },
           zIndex: 1,
           pointerEvents: "none",
+          "@keyframes floatSlow": {
+            "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+            "50%": { transform: "translateY(-12px) rotate(2deg)" },
+          },
+          animation: "floatSlow 6s ease-in-out infinite",
         }}
       >
         <Image

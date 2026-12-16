@@ -6,6 +6,7 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import { ProductColor } from "@/utils/enum";
+import Reveal from "./Reveal";
 
 const ProductRealProblemSection = () => {
   return (
@@ -29,6 +30,7 @@ const ProductRealProblemSection = () => {
             position: "relative",
           }}
         >
+          <Reveal>
           <Box sx={{ position: "relative", display: "inline-block", zIndex: 2 }}>
             <Typography
               component="h2"
@@ -58,7 +60,9 @@ const ProductRealProblemSection = () => {
               is fixed!
             </Typography>
           </Box>
+          </Reveal>
 
+          <Reveal delay={150} y={36}>
           <Box
             sx={{
               position: "relative",
@@ -82,6 +86,7 @@ const ProductRealProblemSection = () => {
               }}
             />
           </Box>
+          </Reveal>
         </Box>
       </Container>
     </Box>

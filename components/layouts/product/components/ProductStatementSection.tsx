@@ -5,6 +5,7 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import { ProductColor } from "@/utils/enum";
+import Reveal from "./Reveal";
 
 const ProductStatementSection = () => {
   return (
@@ -17,6 +18,7 @@ const ProductStatementSection = () => {
     >
       <Container maxWidth="lg">
         <Box>
+          <Reveal>
           <Typography
             component="h2"
             sx={{
@@ -72,6 +74,7 @@ const ProductStatementSection = () => {
             </Box>
             ).
           </Typography>
+          </Reveal>
         </Box>
       </Container>
     </Box>
