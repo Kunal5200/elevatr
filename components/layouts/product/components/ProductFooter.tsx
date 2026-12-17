@@ -177,7 +177,7 @@ const ProductFooter = () => {
         }}
       >
         <Typography sx={{ fontSize: "0.85rem", color: ProductColor.INK_LIGHT }}>
-          © {new Date().getFullYear()} elevatr.in — All rights reserved.
+          © 2026 elevatr.in — All rights reserved.
         </Typography>
         <Box sx={{ display: "flex", gap: 3 }}>
           {["Privacy", "Terms", "Contact"].map((item) => (

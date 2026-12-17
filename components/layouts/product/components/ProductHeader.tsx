@@ -303,7 +303,7 @@ const ProductHeader = () => {
 
           {/* Drawer Bottom Copyright */}
           <Typography sx={{ fontSize: "0.85rem", color: "#FFFFFF", opacity: 0.9 }}>
-            © {new Date().getFullYear()} elevatr.in
+            © 2026 elevatr.in
           </Typography>
         </Container>
       </Drawer>
