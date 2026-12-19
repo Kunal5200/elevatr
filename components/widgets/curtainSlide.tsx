@@ -100,6 +100,25 @@ const CurtainSlide = forwardRef<HTMLDivElement, CurtainSlideProps>(
                   {line}
                 </Typography>
               ))}
+              {true && (
+                <Typography
+                  sx={{
+                    fontFamily: '"Cochocib Script Free", var(--font-vegan-days), cursive',
+                    fontSize:
+                      slide.id === 1
+                        ? { xs: "2.5rem", sm: "3.5rem", md: "92px" }
+                        : { xs: "1.6rem", sm: "2.2rem", md: "3rem" },
+                    fontWeight: 400,
+                    lineHeight: slide.id === 1 ? { xs: 1.1, md: "30px" } : 1.15,
+                    letterSpacing: "0px",
+                    color: "#ffffff",
+                    mt: 2,
+                    textShadow: "0 2px 16px rgba(0,0,0,0.5)",
+                  }}
+                >
+                  {slide.subheading}
+                </Typography>
+              )}
             </Box>
             <Box sx={{ flex: { xs: 1.1, md: 1.15 } }} />
             <Box
@@ -113,21 +132,6 @@ const CurtainSlide = forwardRef<HTMLDivElement, CurtainSlideProps>(
               }}
             >
               <Box sx={{ maxWidth: { xs: "100%", sm: "560px", md: "640px" } }}>
-                <Typography
-                  component="h2"
-                  sx={{
-                    fontFamily: "var(--font-outfit), sans-serif",
-                    fontSize: { xs: "0.95rem", sm: "1.08rem", md: "1.2rem" },
-                    fontWeight: 700,
-                    letterSpacing: "0.02em",
-                    textTransform: "uppercase",
-                    color: "#ffffff",
-                    mb: 0.8,
-                    textShadow: "0 2px 8px rgba(0,0,0,0.7)",
-                  }}
-                >
-                  {slide.subheading}
-                </Typography>
                 <Typography
                   sx={{
                     fontFamily: "var(--font-outfit), sans-serif",
@@ -301,6 +305,25 @@ const CurtainSlide = forwardRef<HTMLDivElement, CurtainSlideProps>(
                   {line}
                 </Typography>
               ))}
+              {true && (
+                <Typography
+                  sx={{
+                    fontFamily: '"Cochocib Script Free", var(--font-vegan-days), cursive',
+                    fontSize:
+                      slide.id === 1
+                        ? { xs: "2.5rem", sm: "3.5rem", md: "92px" }
+                        : { xs: "1.6rem", sm: "2.2rem", md: "3rem" },
+                    fontWeight: 400,
+                    lineHeight: slide.id === 1 ? { xs: 1.1, md: "30px" } : 1.15,
+                    letterSpacing: "0px",
+                    color: "#ffffff",
+                    mt: 2,
+                    textShadow: "0 2px 16px rgba(0,0,0,0.5)",
+                  }}
+                >
+                  {slide.subheading}
+                </Typography>
+              )}
             </Box>
             <Box sx={{ flex: { xs: 1.1, md: 1.15 } }} />
             <Box
@@ -314,21 +337,6 @@ const CurtainSlide = forwardRef<HTMLDivElement, CurtainSlideProps>(
               }}
             >
               <Box sx={{ maxWidth: { xs: "100%", sm: "560px", md: "640px" } }}>
-                <Typography
-                  component="h2"
-                  sx={{
-                    fontFamily: "var(--font-outfit), sans-serif",
-                    fontSize: { xs: "0.95rem", sm: "1.08rem", md: "1.2rem" },
-                    fontWeight: 700,
-                    letterSpacing: "0.02em",
-                    textTransform: "uppercase",
-                    color: "#ffffff",
-                    mb: 0.8,
-                    textShadow: "0 2px 8px rgba(0,0,0,0.7)",
-                  }}
-                >
-                  {slide.subheading}
-                </Typography>
                 <Typography
                   sx={{
                     fontFamily: "var(--font-outfit), sans-serif",

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Box from "@mui/material/Box";
-import Navbar from "@/components/widgets/navbar";
+import ProductHeader from "@/components/layouts/product/components/ProductHeader";
 import HeroSection from "./heroSection";
 
 
@@ -20,7 +20,7 @@ export default function HomeLayout() {
       }}
     >
       {/* Top Navbar */}
-      <Navbar currentSlideIndex={activeSlide} />
+      <ProductHeader variant="dark" />
 
       {/* Hero Section Parallax Slider */}
       <HeroSection onSlideChange={(index) => setActiveSlide(index)} />

@@ -77,6 +77,7 @@ const ContactLayout = () => {
               <Box
                 component="input"
                 type="text"
+                autoFocus
                 placeholder="your name"
                 value={name}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -94,7 +95,6 @@ const ContactLayout = () => {
                   fontWeight: 400,
                   color: ProductColor.INK,
                   caretColor: ProductColor.PURPLE,
-                  borderLeft: `2px solid ${ProductColor.PURPLE}`,
                   pl: 1.5,
                   "&::placeholder": {
                     color: "#B4B4BC",
@@ -230,7 +230,7 @@ const ContactLayout = () => {
                     alt="elevatr"
                     width={96}
                     height={24}
-                    style={{ objectFit: "contain", height: "auto" }}
+                    style={{ objectFit: "contain", height: "auto", filter: "brightness(0)" }}
                   />
                 </Box>
 

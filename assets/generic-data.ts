@@ -5,9 +5,9 @@ export const HOME_SLIDES: HomeSlideData[] = [
     id: 1,
     image: "/Home/section_1.png",
     headline: ["YOUR CAREER IS", "MORE THAN A PDF"],
-    subheading: "LESS GUESSWORK. MORE PROOF.",
+    subheading: "less guesswork. more proof.",
     description:
-      "You have the skills. You did the work. You have the receipts. Now let’s make sure your next opportunity sees the whole picture.",
+      "You did the work. You have the skills. Yet somehow a 2-page file decides your fate in six seconds.",
     showScrollPrompt: true,
   },
   {

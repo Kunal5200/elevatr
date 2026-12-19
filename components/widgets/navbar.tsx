@@ -5,6 +5,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import IconButton from "@mui/material/IconButton";
 import MenuIcon from "@mui/icons-material/Menu";
+import MenuDrawer from "@/components/widgets/MenuDrawer";
 import CloseIcon from "@mui/icons-material/Close";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import NorthEastIcon from "@mui/icons-material/NorthEast";
@@ -206,6 +207,8 @@ export default function Navbar({ currentSlideIndex = 0 }: NavbarProps) {
       </Box>
 
       {/* ================= FULLSCREEN AWWWARDS MENU OVERLAY ================= */}
+      <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
+      {false && (
       <Box
         sx={{
           position: "fixed",
@@ -639,6 +642,7 @@ export default function Navbar({ currentSlideIndex = 0 }: NavbarProps) {
           </Typography>
         </Box>
       </Box>
+      )}
     </>
   );
 }
