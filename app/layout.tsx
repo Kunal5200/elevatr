@@ -5,6 +5,18 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "elevatr.in - Your Career is More Than a PDF",
   description: "Less guesswork. More proof. Build a Career Identity that actually shows what you bring to the table.",
+  icons: {
+    icon: [
+      {
+        url: "/favicon-light.svg",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/favicon-dark.svg",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
