@@ -157,6 +157,10 @@ const ProductPainPointsSection = () => {
                 {card.cta && (
                   <Box>
                     <Button
+                      component="a"
+                      href="https://waitlist.elevatr.in/"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       variant="contained"
                       disableElevation
                       sx={{

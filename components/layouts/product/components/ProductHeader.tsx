@@ -18,6 +18,21 @@ const ProductHeader = ({ variant = "light" }: ProductHeaderProps) => {
   const [open, setOpen] = useState(false);
   const isDark = variant === "dark";
 
+  const playMenuAudio = () => {
+    const audio = new Audio("/audio.mp3");
+    audio.play().catch(() => {});
+  };
+
+  const handleOpenMenu = () => {
+    playMenuAudio();
+    setOpen(true);
+  };
+
+  const handleCloseMenu = () => {
+    playMenuAudio();
+    setOpen(false);
+  };
+
   return (
     <>
       <Box
@@ -70,6 +85,10 @@ const ProductHeader = ({ variant = "light" }: ProductHeaderProps) => {
             }}
           >
             <Button
+              component="a"
+              href="https://waitlist.elevatr.in/"
+              target="_blank"
+              rel="noopener noreferrer"
               variant="contained"
               disableElevation
               sx={{
@@ -92,7 +111,7 @@ const ProductHeader = ({ variant = "light" }: ProductHeaderProps) => {
 
             <IconButton
               aria-label="Open menu"
-              onClick={() => setOpen(true)}
+              onClick={handleOpenMenu}
               sx={{
                 width: 36,
                 height: 36,
@@ -114,7 +133,7 @@ const ProductHeader = ({ variant = "light" }: ProductHeaderProps) => {
         </Container>
       </Box>
 
-      <MenuDrawer open={open} onClose={() => setOpen(false)} />
+      <MenuDrawer open={open} onClose={handleCloseMenu} />
     </>
   );
 };

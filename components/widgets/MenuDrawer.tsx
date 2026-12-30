@@ -29,6 +29,18 @@ const MenuDrawer = ({ open, onClose }: MenuDrawerProps) => {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [animateIn, setAnimateIn] = useState(false);
+  const [durationMs, setDurationMs] = useState(550);
+
+  useEffect(() => {
+    const audio = new Audio("/audio.mp3");
+    const onMeta = () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        setDurationMs(Math.round(audio.duration * 1000));
+      }
+    };
+    audio.addEventListener("loadedmetadata", onMeta);
+    return () => audio.removeEventListener("loadedmetadata", onMeta);
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -39,10 +51,14 @@ const MenuDrawer = ({ open, onClose }: MenuDrawerProps) => {
       return () => cancelAnimationFrame(id);
     } else {
       setAnimateIn(false);
-      const timer = setTimeout(() => setMounted(false), 550);
+      const timer = setTimeout(() => setMounted(false), durationMs);
       return () => clearTimeout(timer);
     }
-  }, [open]);
+  }, [open, durationMs]);
+
+  const staggerMs = Math.round((durationMs * 0.35) / STAIR_ROWS.length);
+  const rowDurationMs = Math.max(180, durationMs - staggerMs * (STAIR_ROWS.length - 1));
+  const contentDelayMs = staggerMs * (STAIR_ROWS.length - 1);
 
   if (!mounted) return null;
 
@@ -76,7 +92,7 @@ const MenuDrawer = ({ open, onClose }: MenuDrawerProps) => {
               width: "100%",
               bgcolor: ProductColor.PURPLE,
               transform: animateIn ? "translateX(0%)" : "translateX(100%)",
-              transition: `transform 0.45s cubic-bezier(0.77, 0, 0.175, 1) ${row * 55}ms`,
+              transition: `transform ${rowDurationMs}ms cubic-bezier(0.77, 0, 0.175, 1) ${row * staggerMs}ms`,
             }}
           />
         ))}
@@ -95,7 +111,10 @@ const MenuDrawer = ({ open, onClose }: MenuDrawerProps) => {
           justifyContent: "space-between",
           color: "#FFFFFF",
           opacity: animateIn ? 1 : 0,
-          transition: "opacity 0.3s ease 0.22s",
+          transform: animateIn ? "translateX(0%)" : "translateX(100%)",
+          transition: animateIn
+            ? `transform ${rowDurationMs}ms cubic-bezier(0.77, 0, 0.175, 1) ${contentDelayMs}ms, opacity 0.2s ease ${contentDelayMs}ms`
+            : "transform 0.25s ease 0ms, opacity 0.15s ease 0ms",
         }}
       >
         {/* Top Bar */}
@@ -125,6 +144,10 @@ const MenuDrawer = ({ open, onClose }: MenuDrawerProps) => {
             }}
           >
             <Button
+              component="a"
+              href="https://waitlist.elevatr.in/"
+              target="_blank"
+              rel="noopener noreferrer"
               variant="contained"
               disableElevation
               sx={{

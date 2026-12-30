@@ -14,19 +14,19 @@ export const HOME_SLIDES: HomeSlideData[] = [
     id: 2,
     image: "/Home/section_2.png",
     headline: ["SAME OLD PORTALS,", "SAME OLD SCROLL."],
-    subheading: "OUR CAREER DESERVES A PLOT TWIST.",
+    subheading: "Our career deserves a plot twist.",
     description:
       "Another profile. Another job listing. Another “we’ll get back to you.” Yeah, we thought there had to be a better way.",
-    showScrollPrompt: false,
+    showScrollPrompt: true,
   },
   {
     id: 3,
     image: "/Home/section_3.png",
-    headline: ["YOU’RE NOT YOUR", "LAST JOB TITLE."],
-    subheading: "MAKE YOUR EXPERIENCE MAKE SENSE",
+    headline: ["NEW JD?", "SAME OLD REWRITES."],
+    subheading: "One truth, zero copy-paste gymnastics.",
     description:
-      "Your skills, projects, experience and potential deserve more than a two-page document and a prayer. Build a Career Identity that actually shows what you bring to the table.",
-    showScrollPrompt: false,
+      "Uploading your resume only to type your entire work history into 14 boxes right below it? Yeah, we hate that too.",
+    showScrollPrompt: true,
   },
   {
     id: 4,
